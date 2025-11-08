@@ -1,6 +1,3 @@
-/*
-Copyright © 2022 NAME HERE <EMAIL ADDRESS>
-*/
 package cmd
 
 import (
@@ -10,7 +7,6 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	// "github.com/stianeikeland/go-rpio"
 	telebot "gopkg.in/telebot.v4"
 )
 
@@ -23,13 +19,8 @@ var (
 var kbotCmd = &cobra.Command{
 	Use:     "kbot",
 	Aliases: []string{"start"},
-	Short:   "Telegram bot for controlling traffic light signals",
-	Long: `A Telegram bot that allows controlling traffic light signals through GPIO pins.
-The bot accepts commands to toggle red, amber, and green lights on/off.
-
-Usage:
-  hello     - Get a greeting from the bot
-  whoami    - Get the bot's name`,
+	Short:   "Telegram bot test development",
+	Long:    "Telegram bot test development",
 	Run: func(cmd *cobra.Command, args []string) {
 		if TeleToken == "" {
 			log.Fatal("TELE_TOKEN environment variable is not set")
@@ -69,14 +60,4 @@ Usage:
 
 func init() {
 	rootCmd.AddCommand(kbotCmd)
-
-	// Here you will define your flags and configuration settings.
-
-	// Cobra supports Persistent Flags which will work for this command
-	// and all subcommands, e.g.:
-	// kbotCmd.PersistentFlags().String("foo", "", "A help for foo")
-
-	// Cobra supports local flags which will only run when this command
-	// is called directly, e.g.:
-	// kbotCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
 }

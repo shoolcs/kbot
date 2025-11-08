@@ -1,4 +1,4 @@
-module github.com/den-vasyliev/kbot
+module kbot
 
 go 1.22
 
